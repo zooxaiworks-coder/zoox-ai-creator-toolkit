@@ -1,0 +1,8 @@
+# Five-minute Visual Creator Studio demo
+
+1. Save **studio.html** locally. Disconnect the network if you want to verify offline behavior. Open in Chromium or Firefox; a Markdown viewer won't execute it.
+2. The original 30-second Malayalam sample should show three shots and two captions. In the Timeline set the playhead inside **hook**, then click **Split shot**. You should see four shots. Edit the new shot's Visual without creating a timing gap.
+3. Open **Captions**. Select the first cue, change it to **വിളക്ക് ഇനിയും തെളിയുന്നു.**, and scrub to 2.7 seconds. Your text appears in **In frame**. Download SRT and VTT separately if you want to import them into an editor. For a separate editor, choose a Malayalam-capable font.
+4. Open **Prompts** and try `{visual} — {language}.` in the Image field. Preview the rendered prompt; save your reusable template JSON. An undeclared variable should produce a validation error.
+5. In **Project**, download project JSON to save your edits. **Production ZIP** should give you nine named files: project JSON, production brief and storyboard Markdown, shot CSV, prompts JSON, SRT, VTT, manifest JSON and checklist Markdown. The sample locally hashes its bundled reference note. An imported project with references will ask you to attach those files before export. Asset bytes are not included, and the ZIP doesn't create or render a video.
+6. Reopen the export by extracting it locally and selecting its `project.json` through **Import JSON**. Add your exported custom template separately in **Prompts**. Closing or refreshing discards in-tab edits that you haven't saved.

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src /*__CSP_SCRIPT__*/; img-src data: blob:; media-src blob:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Visual Creator Studio | ZOOX</title>
+<style>/*__STYLES__*/</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to editor</a>
+<header class="top">
+  <div class="brand"><span aria-hidden="true" class="mark">Z</span><div><strong>ZOOX</strong><small>CREATOR TOOLKIT</small></div></div>
+  <span class="offline"><i></i> OFFLINE STUDIO <b>v0.2</b></span>
+  <div class="actions"><button id="open-project">Import JSON</button><button id="export" class="primary">↓ Production ZIP</button><input id="project-file" type="file" accept=".json,application/json" hidden></div>
+</header>
+<main id="main" tabindex="-1">
+  <div class="hero"><div>
+    <div class="eyebrow"><span></span> THE PRODUCTION WORKSPACE</div>
+    <h1>Visual Creator Studio</h1>
+    <p>Plan the shot. Time the story. Pack the production.</p>
+  </div><div class="project-pill"><span>WORKING PROJECT</span><strong id="project-name"></strong></div></div>
+  <div class="tabs" role="navigation" aria-label="Workspace">
+    <button data-tab="board" aria-pressed="true"><span>01</span> Storyboard</button>
+    <button data-tab="captions" aria-pressed="false"><span>02</span> Captions</button>
+    <button data-tab="templates" aria-pressed="false"><span>03</span> Prompts</button>
+    <button data-tab="project" aria-pressed="false"><span>04</span> Project</button>
+  </div>
+  <section class="timeline" aria-labelledby="time-heading">
+    <div class="section-head"><div><div class="label">SEQUENCE CONTROL</div><h2 id="time-heading">Timeline</h2></div>
+    <div class="transport"><button id="play" aria-label="Play timeline">▶</button><button id="reset-time" aria-label="Reset playhead">↺</button><output id="clock"></output></div></div>
+    <div class="track-label">SHOTS</div><div id="tracks" class="tracks" aria-label="Shots on timeline"></div>
+    <div class="track-label">CAPTIONS</div><div id="cue-track" class="tracks cues" aria-label="Captions on timeline"></div>
+    <label class="scrub"><span>Playhead</span><input id="seek" type="range" min="0" value="0" step="1"><output id="duration"></output></label>
+  </section>
+  <p id="state" role="status" aria-live="polite"></p>
+  <div class="workbench">
+    <section id="editor" aria-label="Editor"></section>
+    <aside class="preview" aria-labelledby="preview-title">
+      <div class="label">LIVE TEXT PREVIEW</div><h2 id="preview-title">In frame</h2>
+      <div class="screen"><div class="frame-name" id="frame-name"></div><div class="frame-grid"></div><div id="frame-caption" lang="ml"></div></div>
+      <p>Storyboard and captions only. No media is generated or uploaded.</p>
+    </aside>
+  </div>
+  <footer><strong>ZOOX</strong> · Visual Creator Studio <span>Local files · No account · MIT</span></footer>
+  <details class="font-license"><summary>Bundled Malayalam font licence (SIL OFL 1.1)</summary><pre>/*__FONT_LICENSE__*/</pre></details>
+</main>
+<script>/*__DATA__*/</script>
+<script>/*__ENGINE__*/</script>
+<script>/*__APP__*/</script>
+</body></html>

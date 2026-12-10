@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "title",
+    "brief",
+    "platform",
+    "language",
+    "tone",
+    "audience",
+    "duration_ms",
+    "constraints",
+    "shots"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1800
+    },
+    "brief": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1800
+    },
+    "platform": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1800
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1800
+    },
+    "tone": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1800
+    },
+    "audience": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1800
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 3600000
+    },
+    "constraints": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1800
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1000,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "start_ms",
+          "end_ms",
+          "visual",
+          "camera",
+          "audio",
+          "transition"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,47}$"
+          },
+          "start_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3600000
+          },
+          "end_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3600000
+          },
+          "visual": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1800
+          },
+          "camera": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1800
+          },
+          "audio": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1800
+          },
+          "transition": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1800
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "captions": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "type": "object",
+        "required": [
+          "start_ms",
+          "end_ms",
+          "text"
+        ],
+        "properties": {
+          "start_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3600000
+          },
+          "end_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3600000
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1800
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "assets": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "role"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1800
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1800
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

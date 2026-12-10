@@ -1,0 +1,53 @@
+name: Creator Studio screenshot evidence
+on:
+  push:
+    branches: [feature/visual-creator-studio-v02]
+    paths: ['.github/workflows/studio-screenshot.yml', 'studio.html']
+permissions:
+  contents: read
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Capture actual offline Chromium views
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/studio-browser" --no-audit --no-fund --ignore-scripts playwright-core@1.62.1
+          export PW="$RUNNER_TEMP/studio-browser/node_modules/playwright-core"
+          export CHROME="$(command -v google-chrome)"
+          node <<'JS'
+          const {chromium}=require(process.env.PW), {pathToFileURL}=require("node:url"),path=require("node:path"),crypto=require("node:crypto");
+          (async()=>{
+            const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME});
+            try{
+              for(const [kind,w,h] of [["desktop",1120,815],["mobile",390,925]]){
+                const phone=kind==="mobile";
+                const p=await browser.newPage({viewport:{width:w,height:h},offline:true,isMobile:phone,hasTouch:phone});
+                await p.goto(pathToFileURL(path.resolve("studio.html")).href);
+                await p.locator("#shot-id").waitFor();
+                if(phone){
+                  await p.locator('[data-tab="captions"]').click();
+                  await p.locator("#seek").evaluate(i=>{i.value="2700";i.dispatchEvent(new Event("input"));});
+                }
+                const fonts=await p.evaluate(async()=>{const f=await document.fonts.load('16px "Studio Malayalam"', "മലയാളം");return f.length>0 && f.every(x=>x.status==="loaded");});
+                if(!fonts)throw new Error("Bundled Malayalam font did not render");
+                if(phone)await p.locator("#frame-caption").scrollIntoViewIfNeeded();
+                const ready=await p.locator("#state").textContent();
+                if(!ready.startsWith("Ready"))throw new Error(ready);
+                const bytes=await p.screenshot({type:"jpeg",quality:52,fullPage:false});
+                const digest=crypto.createHash("sha256").update(bytes).digest("hex");
+                const parts=bytes.toString("base64").match(/.{1,1000}/g);
+                console.log("SCREENINFO",kind,bytes.length,digest,parts.length);
+                parts.forEach((s,i)=>console.log("SCREENPART",kind,i,s));
+                await p.close();
+              }
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
