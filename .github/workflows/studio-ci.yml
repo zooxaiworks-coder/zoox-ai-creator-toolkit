@@ -16,7 +16,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 5
+    timeout-minutes: 10
     env:
       PYTHONUTF8: '1'
     steps:
@@ -47,3 +47,23 @@ jobs:
           test -s evidence/creator-studio-mobile.png
           sha256sum evidence/creator-studio-desktop.png evidence/creator-studio-mobile.png
           python -m zipfile --test evidence/creator-studio-edited.zip
+
+  firefox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Offline Firefox workflow
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/studio-browser" --no-audit --no-fund --ignore-scripts playwright-core@1.62.1
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/studio-browser/node_modules/playwright-core"
+          node "$PLAYWRIGHT_MODULE/cli.js" install firefox
+          STUDIO_BROWSER=firefox node tests/studio-browser.cjs

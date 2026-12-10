@@ -2,7 +2,8 @@
 const $=s=>document.querySelector(s), editor=$("#editor");
 const clone=x=>JSON.parse(JSON.stringify(x));
 let project=clone(STARTER), template=clone(DEFAULT_TEMPLATE), assets=new Map([[STARTER.assets[0].path ,new Blob([STARTER_ASSET])]]);
-let tab="board", shot=0, cue=0, ms=0, playing=false, runId=0, changed=0;
+let tab="board", shot=0, cue=0, ms=0, playing=false, runId=0, changed=0, exporting=false;
+const browserAssetBudget=64*1024*1024;
 function el(tag, attrs={}, ...children){
   const n=document.createElement(tag);
   for(const [k,v] of Object.entries(attrs)){if(k==="className")n.className=v;else if(k.startsWith("on"))n.addEventListener(k.slice(2),v);else if(v!==false)n.setAttribute(k,v===true?"":v);}
@@ -130,7 +131,7 @@ function captionEditor(){
 }
 function promptEditor(){
   const file=el("input",{type:"file",accept:".json,application/json",hidden:true});
-  file.addEventListener("change",()=>safe(async()=>{const f=file.files[0];if(!f)return;const t=await read(f);Engine.prompts(Engine.project(project),t);template=t;update();note("Imported and validated prompt template.");}));
+  file.addEventListener("change",()=>safe(async()=>{const f=file.files[0];if(!f)return;const ticket=++changed;const t=await read(f);if(ticket!==changed)throw new Error("Project changed during template import; try again.");Engine.prompts(Engine.project(project),t);template=t;update();note("Imported and validated prompt template.");}));
   const output=el("pre",{id:"prompt-preview"});
   function preview(){
     try{const [p,g]=check();const active=g.shots[shot]||g.shots[0];output.textContent=Object.entries(active).map(([k,v])=>k.toUpperCase()+"\n"+v).join("\n\n");}
@@ -167,27 +168,47 @@ function projectEditor(){
 function renderEditor(){editor.replaceChildren();({board:shotEditor,captions:captionEditor,templates:promptEditor,project:projectEditor})[tab]();}
 function setProject(p, sample=false){stop();project=p;shot=0;cue=0;assets=sample?new Map([[STARTER.assets[0].path,new Blob([STARTER_ASSET])]]):new Map();seek(0);tabTo("board");update();}
 function safe(f){try{Promise.resolve(f()).catch(e=>note(e.message,true));}catch(e){note(e.message,true);}}
-async function manifest(p){
+async function manifest(p, attached, current){
   const entries=[];
-  for(const a of p.assets){
-    const file=assets.get(a.path);if(!file)throw new Error("Missing asset: "+a.path+" · attach it in Project");
-    if(file.size>64*1024*1024)throw new Error("Asset exceeds the browser fingerprinting limit of 64 MiB: "+a.path);
+  let total=0;
+  const selected=p.assets.map(a=>{
+    const file=attached.get(a.path);if(!file)throw new Error("Missing asset: "+a.path+" · attach it in Project");
+    total+=file.size;
+    if(total>browserAssetBudget)throw new Error("Referenced files exceed the total browser fingerprinting budget of 64 MiB. Use the Python CLI for larger assets.");
+    return [a,file];
+  });
+  for(const [a,file] of selected){
+    current();
     if(!crypto.subtle)throw new Error("SHA-256 requires a secure local context. Open the downloaded HTML directly.");
     const hash=new Uint8Array(await crypto.subtle.digest("SHA-256",await file.arrayBuffer()));
+    current();
     entries.push({...a,bytes:file.size,sha256:[...hash].map(b=>b.toString(16).padStart(2,"0")).join("")});
   }
   return {schema_version:1,files_copied:false,assets:entries};
 }
 $("#export").addEventListener("click",()=>safe(async()=>{
-  const request=changed,[p,g]=check(),m=await manifest(p);
-  if(request!==changed)throw new Error("Project changed during export; try again.");
-  download("zoox-production.zip",Engine.zip(Engine.pack(p,m,g)));
-  note("Downloaded the nine-file production ZIP.");
+  if(exporting)return;
+  exporting=true;$("#export").disabled=true;$("#export").setAttribute("aria-busy","true");
+  const request=changed, current=()=>{
+    if(request!==changed)throw new Error("Project changed during export; try again.");
+  };
+  try{
+    const [p,g]=check(), attached=new Map(assets);
+    note("Preparing production ZIP…");
+    const m=await manifest(p,attached,current);
+    current();
+    download("zoox-production.zip",Engine.zip(Engine.pack(p,m,g)));
+    note("Downloaded the nine-file production ZIP.");
+  }finally{
+    exporting=false;$("#export").disabled=false;$("#export").removeAttribute("aria-busy");
+  }
 }));
 $("#open-project").addEventListener("click",()=>$("#project-file").click());
 $("#project-file").addEventListener("change",()=>safe(async()=>{
   const input=$("#project-file"), f=input.files[0];if(!f)return;input.value="";
-  const p=Engine.project(await read(f));setProject(p);note("Imported "+p.title+(p.assets.length?" · attach referenced files before exporting":""));
+  const ticket=++changed,p=Engine.project(await read(f));
+  if(ticket!==changed)throw new Error("Project changed during import; try again.");
+  setProject(p);note("Imported "+p.title+(p.assets.length?" · attach referenced files before exporting":""));
 }));
 $("#play").addEventListener("click",play);
 $("#reset-time").addEventListener("click",()=>{stop();seek(0);});

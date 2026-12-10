@@ -2,9 +2,9 @@
 
 An offline, dependency-free production kit for creators. Take an authored brief to an editable timeline, shot list, prompts and subtitles without an account or API key. The kit **plans and validates**; it does not generate images, video, audio, translations or transcripts.
 
-## Visual Creator Studio (v0.2)
+## Visual Creator Studio (v0.2 release candidate)
 
-Save [studio.html](studio.html) to your device and open the saved file in an up-to-date Chromium browser. It is a single, offline HTML file: no sign-in, browser extension, server, or install. Start with the bundled Malayalam story, then split shots, move timing boundaries, scrub or play the timeline, edit cues and templates, and download a production ZIP. Open Project to save a project JSON and to attach referenced assets for local fingerprinting.
+Save [studio.html](studio.html) to your device and open the saved file in an up-to-date Chromium browser. Make sure the saved filename ends in .html, then double-click it (or use Open with → Chrome/Edge/Firefox). It is a single, offline HTML file: no sign-in, browser extension, server, or install. On Android, use a file manager that can open downloaded HTML in your browser; a text preview will not run the editor. Start with the bundled Malayalam story, then split shots, move timing boundaries, scrub or play the timeline, edit cues and templates, and download a production ZIP. Open Project to save a project JSON and to attach referenced assets for local fingerprinting. Try the [five-minute demo](docs/five-minute-demo.md).
 
 The Studio is a text/storyboard editor, not an NLE or a video generator. It imports and exports project and template JSON, SRT/VTT downloads and production ZIP export; it does **not** import ZIP archives, render footage, infer speech, or save edits automatically. Save a project JSON and any custom template before closing. See [Studio guide](docs/studio-v02.md).
 
@@ -35,6 +35,10 @@ Use `python -m zoox_toolkit plan examples/malayalam-brief.json my-plan.json` to 
 Shot entries are ordered and cover the runtime exactly. Captions are ordered, non-overlapping and bounded by the runtime; gaps are allowed. Times are integer milliseconds. Each cue is one line. Use explicit relative asset names under the project directory. The asset manifest records fingerprints without copying media. The pack is portable as a document set, but production media travels separately. Output paths must be new and their parent directories must exist. Validation completes before a pack is created; an interrupted write can leave a partial folder, so use a fresh path for retry.
 
 The CLI uses no external Python dependencies. Linux was tested for this candidate; Windows invocation is documented but not runtime-verified. No GUI or timeline rendering is included. See [input schemas](schemas/), [example walkthrough](docs/workflow.md) and [contributing](CONTRIBUTING.md).
+
+## Review and roadmap
+
+See [release-candidate checks](docs/release-candidate.md) and the [roadmap](docs/roadmap.md). No release or hosted deployment is implied by the draft branch.
 
 ## Tests
 

@@ -2,11 +2,12 @@
    or set PLAYWRIGHT_MODULE and CHROMIUM_PATH for your local installation. */
 const assert=require("node:assert/strict"), fs=require("node:fs"), path=require("node:path");
 const {pathToFileURL}=require("node:url");
-const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
+const browserType=process.env.STUDIO_BROWSER||"chromium";
+const runtime=require(process.env.PLAYWRIGHT_MODULE||"playwright");
 const root=path.resolve(__dirname,".."), output=path.resolve(process.env.STUDIO_EVIDENCE||path.join(root,"evidence"));
 fs.mkdirSync(output,{recursive:true});
 (async()=>{
-  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:["--disable-dev-shm-usage"]});
+  const browser=await runtime[browserType].launch({headless:true,executablePath:browserType==="chromium"?process.env.CHROMIUM_PATH:undefined,args:browserType==="chromium"?["--disable-dev-shm-usage"]:[]});
   try{
     const context=await browser.newContext({viewport:{width:1365,height:1024},acceptDownloads:true,offline:true});
     const page=await context.newPage(), errors=[], network=[];
@@ -22,7 +23,40 @@ fs.mkdirSync(output,{recursive:true});
       await p.locator(selector).click();
       await (await receipt).saveAs(path.join(output,file));
     }
-    await download(page,"#export","creator-studio-original.zip");
+    const inlineDenied=await page.evaluate(async()=>{
+      const s=document.createElement("script");
+      s.textContent="window.inlinePolicyDiagnostic = true;";
+      const result=new Promise(ok=>{
+        document.addEventListener("securitypolicyviolation",e=>ok(e.effectiveDirective),{once:true});
+        setTimeout(()=>ok("no violation"),1000);
+      });
+      document.body.append(s);
+      const directive=await result;s.remove();
+      return /^script-src/.test(directive)&&!window.inlinePolicyDiagnostic;
+    });
+    assert.equal(inlineDenied,true);
+    await page.evaluate(()=>{
+      const d=crypto.subtle.digest.bind(crypto.subtle);
+      crypto.subtle.digest=async(...args)=>{await new Promise(resolve=>{window.testReleaseDigest=resolve});return d(...args);};
+    });
+    let calls=0;
+    page.on("download",()=>calls++);
+    const first=page.waitForEvent("download");
+    await page.locator("#export").evaluate(button=>{button.click();button.click();});
+    await page.waitForFunction(()=>typeof window.testReleaseDigest==="function");
+    assert.equal(await page.locator("#export").isDisabled(),true);
+    await page.evaluate(()=>{window.testReleaseDigest();window.testReleaseDigest=null;});
+    await (await first).saveAs(path.join(output,"creator-studio-original.zip"));
+    assert.equal(calls,1);
+    await page.locator("#export").click();
+    await page.waitForFunction(()=>typeof window.testReleaseDigest==="function");
+    await page.locator("#project-file").setInputFiles(path.join(root,"examples/product-demo-15.json"));
+    await page.waitForFunction(()=>document.querySelector("#project-name").textContent==="The one-page notebook test");
+    await page.evaluate(()=>window.testReleaseDigest());
+    await page.waitForFunction(()=>document.querySelector("#state").textContent.includes("Project changed during export"));
+    assert.equal(calls,1);
+    await page.reload();
+    await page.locator("#shot-id").waitFor();
     await page.getByRole("button",{name:"Split shot"}).click();
     assert.equal(await page.locator("#tracks button").count(),4);
     await page.locator("#shot-visual").fill("A handwritten note appears under the lamp.");
@@ -73,13 +107,13 @@ fs.mkdirSync(output,{recursive:true});
     assert.deepEqual(track,[[2,4.8,"ആ വിളക്ക് ആരാണ് തെളിയിച്ചത്?"],[20.1,24.2,"അതിൽ നാളത്തെ തീയതിയായിരുന്നു."]]);
     assert.deepEqual(errors,[]);assert.deepEqual(network,[]);
     await context.close();
-    const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,offline:true,deviceScaleFactor:1});
+    const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:browserType==="chromium",hasTouch:true,offline:true,deviceScaleFactor:1});
     const m=await mobile.newPage();
     await m.goto(pathToFileURL(path.join(root,"studio.html")).href);
     assert.equal(await m.evaluate(()=>document.documentElement.scrollWidth),390);
     await m.locator('[data-tab="captions"]').click();
     await m.locator("#seek").evaluate(input=>{input.value="2600";input.dispatchEvent(new Event("input"));});
     await m.screenshot({path:path.join(output,"creator-studio-mobile.png"),fullPage:true});
-    console.log("PASS: offline file entry point; desktop + 390px mobile; split/edit timeline; caption editing/scrubbing; custom template roundtrip; malformed + valid project import; 3 ZIP downloads; native VTT retained 2 Malayalam cues; no errors or HTTP requests.");
+    console.log("PASS "+browserType+": offline file; desktop + 390px viewport; timeline, captions, template and project roundtrips; 3 ZIPs; Malayalam VTT; blocked untrusted inline script; duplicate click and import-during-hash cancelled safely; no errors or HTTP requests.");
   } finally { await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

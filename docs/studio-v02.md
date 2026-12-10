@@ -6,7 +6,7 @@ Open the saved **studio.html** directly in a modern browser on a system that all
 2. **Timeline:** scrub with the slider or Play. The phone-like frame is a text preview only.
 3. **Captions:** edit single-line Malayalam/English cues, place them in gaps, and download SRT/VTT. Studio embeds a Malayalam font under SIL OFL 1.1. Use a Malayalam-capable font in your separate video editor.
 4. **Prompts:** edit named variables, preview the selected shot, and import or download a reusable versioned template JSON.
-5. **Project:** edit metadata and duration; adjust the final shot to match the runtime. Import/export project JSON. For referenced files, attach only the matching local files so they can be SHA-256 hashed in memory. The bundled sample includes its small original continuity note. The ZIP includes nine documents, never referenced media. Per-asset browser limit: 64 MiB. The CLI streams larger files instead. Serving the Studio from an insecure non-local HTTP origin may prevent hashing; use the standalone file.
+5. **Project:** edit metadata and duration; adjust the final shot to match the runtime. Import/export project JSON. For referenced files, attach only the matching local files so they can be SHA-256 hashed in memory. The bundled sample includes its small original continuity note. The ZIP includes nine documents, never referenced media. The browser hashes at most 64 MiB of attached files per export in total. The CLI streams larger files instead. The browser also limits JSON imports to 2 MB, expanded prompts to 8 MiB and production ZIP to 16 MiB. An edit or import made during export cancels that snapshot; only one ZIP export can run at once. Serving the Studio from an insecure non-local HTTP origin may prevent hashing; use the standalone file.
 6. **ZIP:** the browser only creates an archive; it does not unpack a ZIP supplied by a user. For an existing pack, extract it using your OS, then import project.json and separately attach any referenced media. Save your JSON explicitly; unsaved tab state is not restored automatically.
 
 ## Parity and build
@@ -25,4 +25,4 @@ Optional actual-browser test requires a local Playwright install and Chromium (t
 
     node tests/studio-browser.cjs
 
-Set PLAYWRIGHT_MODULE and CHROMIUM_PATH if pointing to an existing install. Set STUDIO_EVIDENCE for a custom screenshot/download directory. CI uses standard public GitHub-hosted Windows and Linux runners with no artifacts, deployed site, billing or additional runners.
+Set PLAYWRIGHT_MODULE and CHROMIUM_PATH if pointing to an existing Chromium install. Use STUDIO_BROWSER=firefox for the Playwright Firefox binary. Set STUDIO_EVIDENCE for a custom screenshot/download directory. CI uses standard public GitHub-hosted Windows and Linux runners with no artifacts, deployed site, billing or additional runners.

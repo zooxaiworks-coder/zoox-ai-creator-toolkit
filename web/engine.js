@@ -121,6 +121,7 @@ const Engine = (() => {
     keys(t,"template",["schema_version","id","variables","image","motion","negative"]);normalVersion(t);
     keys(t.variables,"template.variables",variables);for(const k of variables)string(t.variables[k],"template.variables."+k);
     const name=string(t.id,"template.id");
+    let generatedBytes=0;
     return {schema_version:1,template_id:name,shots:info.shots.map(s=>{
       const values={...info,...s,constraints:info.constraints.join("; ")||"None specified"}, row={shot_id:s.id};
       for(const k of ["image","motion","negative"]){
@@ -129,6 +130,8 @@ const Engine = (() => {
         if([...v].some(c=>c.length===1&&/[\ud800-\udfff]/.test(c)))fail("template."+k+": invalid Unicode");
         if([...v.matchAll(token)].some(m=>!variables.includes(m[1]))||/[{}]/.test(v.replace(token,"")))fail("template."+k+": unresolved or malformed variable");
         row[k]=v.replace(token,(_,key)=>values[key]);
+        generatedBytes+=enc.encode(row[k]).length;
+        if(generatedBytes>8*1024*1024)fail("Expanded prompts exceed the browser budget of 8 MiB");
       }
       return row;
     })};
@@ -165,7 +168,9 @@ const Engine = (() => {
     function crc32(bytes){let c=0xffffffff;for(const b of bytes){c^=b;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0);}return (c^0xffffffff)>>>0;}
     for(const [key,val] of Object.entries(files)){
       if(!/^[a-z0-9_-]+\.[a-z0-9]+$/i.test(key))fail("Unsafe production file name");
-      const name=enc.encode(key),bytes=enc.encode(val),c=crc32(bytes);
+      const name=enc.encode(key),bytes=enc.encode(val);
+      if(offset+bytes.length>16*1024*1024)fail("Production ZIP exceeds the browser budget of 16 MiB");
+      const c=crc32(bytes);
       const local=new Uint8Array(30),d=new DataView(local.buffer);
       d.setUint32(0,0x04034b50,true);d.setUint16(4,20,true);d.setUint16(6,0x800,true);d.setUint16(12,33,true);d.setUint32(14,c,true);d.setUint32(18,bytes.length,true);d.setUint32(22,bytes.length,true);d.setUint16(26,name.length,true);
       const dir=new Uint8Array(46),v=new DataView(dir.buffer);

@@ -25,6 +25,8 @@ class GeneratedPage(unittest.TestCase):
     def test_standalone_reproducible(self):
         self.assertEqual((ROOT / "studio.html").read_bytes(), build().encode("utf-8"))
         self.assertIn("connect-src 'none'", build())
+        self.assertNotIn("script-src 'unsafe-inline'", build())
+        self.assertEqual(build().count("'sha256-"), 3)
         self.assertNotIn("<script src=", build())
         self.assertNotIn("/*__", build())
 

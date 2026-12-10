@@ -2,7 +2,7 @@ name: Creator Studio screenshot evidence
 on:
   push:
     branches: [feature/visual-creator-studio-v02]
-    paths: ['.github/workflows/studio-screenshot.yml']
+    paths: ['.github/workflows/studio-screenshot.yml', 'studio.html']
 permissions:
   contents: read
 jobs:

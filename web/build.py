@@ -1,5 +1,7 @@
 """Generate the standalone offline page using the Python standard library."""
 import argparse
+import base64
+import hashlib
 import json
 from html import escape
 from pathlib import Path
@@ -30,6 +32,10 @@ def build():
     )
     replacements["STYLES"] = font_css + replacements["STYLES"]
     replacements["FONT_LICENSE"] = escape((SRC / "fonts/OFL-Noto-Sans-Malayalam.txt").read_text(encoding="utf-8"))
+    replacements["CSP_SCRIPT"] = " ".join(
+        "'sha256-" + base64.b64encode(hashlib.sha256(replacements[name].encode("utf-8")).digest()).decode("ascii") + "'"
+        for name in ("DATA", "ENGINE", "APP")
+    )
     for name, value in replacements.items():
         doc = doc.replace("/*__" + name + "__*/", value)
     return doc
