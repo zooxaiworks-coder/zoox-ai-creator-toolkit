@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "visual-shot-v1",
+  "variables": {
+    "title": "Project title, consistent across shots.",
+    "language": "Language required for text if any.",
+    "tone": "Intended emotional register.",
+    "platform": "Intended output platform or format.",
+    "visual": "Authored visual action and continuity details.",
+    "camera": "Framing and camera movement from the shot list.",
+    "transition": "How the current shot ends.",
+    "constraints": "Creator-supplied limits and requirements."
+  },
+  "image": "Create the opening still for {title}. Depict: {visual}. Frame it for {platform}. Mood: {tone}. Camera: {camera}. Language if any: {language}. Constraints: {constraints}.",
+  "motion": "Animate one shot in {title}: {visual}. Camera: {camera}. End on this transition: {transition}. Keep wardrobe, lighting and character identity consistent. Constraints: {constraints}.",
+  "negative": "Avoid unrequested text or logos, inconsistent wardrobe, abrupt reframing, and unauthorized likenesses. Preserve the chosen palette and continuity."
+}

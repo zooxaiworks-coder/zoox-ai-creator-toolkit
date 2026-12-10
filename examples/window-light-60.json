@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "title": "One minute at the window",
+  "brief": "Show how moving a household object toward window light changes its visual texture.",
+  "platform": "Vertical 9:16 reel",
+  "language": "English",
+  "tone": "Observational tutorial",
+  "audience": "Beginner creators",
+  "duration_ms": 60000,
+  "constraints": [
+    "Use original assets only.",
+    "Keep important text clear of platform overlays."
+  ],
+  "shots": [
+    {
+      "id": "before",
+      "start_ms": 0,
+      "end_ms": 8000,
+      "visual": "Show a plain ceramic cup in flat overhead light.",
+      "camera": "Fixed medium view.",
+      "audio": "Room tone only.",
+      "transition": "Match cut."
+    },
+    {
+      "id": "change",
+      "start_ms": 8000,
+      "end_ms": 28700,
+      "visual": "Move the cup toward the side of a window.",
+      "camera": "Follow the movement at table height.",
+      "audio": "Keep the original room tone.",
+      "transition": "Cut on the cup touching the table."
+    },
+    {
+      "id": "compare",
+      "start_ms": 28700,
+      "end_ms": 49800,
+      "visual": "Compare the first view and the window-lit view without changing exposure.",
+      "camera": "Use matching framing to make the texture comparable.",
+      "audio": "Narration space.",
+      "transition": "Cut to a detail."
+    },
+    {
+      "id": "end",
+      "start_ms": 49800,
+      "end_ms": 60000,
+      "visual": "Show the cup edge and the shadow that now gives it shape.",
+      "camera": "Locked close-up.",
+      "audio": "Let room tone trail.",
+      "transition": "Fade slowly."
+    }
+  ],
+  "captions": [
+    {
+      "start_ms": 28600,
+      "end_ms": 32500,
+      "text": "Same cup, different direction of light."
+    }
+  ]
+}

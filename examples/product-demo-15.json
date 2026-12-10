@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "title": "The one-page notebook test",
+  "brief": "Show whether a pocket notebook fits, opens flat and takes a quick handwritten note.",
+  "platform": "Vertical 9:16 reel",
+  "language": "English",
+  "tone": "Direct product demo",
+  "audience": "Beginner creators",
+  "duration_ms": 15000,
+  "constraints": [
+    "Use original assets only.",
+    "Keep important text clear of platform overlays."
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "start_ms": 0,
+      "end_ms": 2500,
+      "visual": "Slide a generic notebook into a jacket pocket.",
+      "camera": "Close on pocket and hand.",
+      "audio": "Clean fabric sound.",
+      "transition": "Cut on motion."
+    },
+    {
+      "id": "proof",
+      "start_ms": 2500,
+      "end_ms": 11000,
+      "visual": "Open the same notebook flat and write a two-word note.",
+      "camera": "Overhead on desk.",
+      "audio": "Pencil texture.",
+      "transition": "Cut on pencil lift."
+    },
+    {
+      "id": "payoff",
+      "start_ms": 11000,
+      "end_ms": 15000,
+      "visual": "Show the flat notebook and completed note together.",
+      "camera": "Hold overhead.",
+      "audio": "Room tone.",
+      "transition": "Cut to black."
+    }
+  ],
+  "captions": [
+    {
+      "start_ms": 700,
+      "end_ms": 2450,
+      "text": "Pocket-sized?"
+    }
+  ]
+}
