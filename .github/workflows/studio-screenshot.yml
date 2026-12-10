@@ -12,7 +12,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: d4c1500fc9d3287c7d8df973b201a862d0fc3623
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -37,6 +36,9 @@ jobs:
                   await p.locator('[data-tab="captions"]').click();
                   await p.locator("#seek").evaluate(i=>{i.value="2700";i.dispatchEvent(new Event("input"));});
                 }
+                const fonts=await p.evaluate(async()=>{const f=await document.fonts.load('16px "Studio Malayalam"', "മലയാളം");return f.length>0 && f.every(x=>x.status==="loaded");});
+                if(!fonts)throw new Error("Bundled Malayalam font did not render");
+                if(phone)await p.locator("#frame-caption").scrollIntoViewIfNeeded();
                 const ready=await p.locator("#state").textContent();
                 if(!ready.startsWith("Ready"))throw new Error(ready);
                 const bytes=await p.screenshot({type:"jpeg",quality:52,fullPage:false});

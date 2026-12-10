@@ -17,7 +17,7 @@ python -m zoox_toolkit qa examples/malayalam-story-30.json
 python -m zoox_toolkit export examples/malayalam-story-30.json my-first-pack
 ```
 
-Open `my-first-pack/production-brief.md` and `storyboard.md`. Use `shots.csv` as the production sheet, `prompts.json` as starting points for a provider of your choice, and `captions.srt` or `captions.vtt` for your editor. Captions are explicitly timed, not speech recognition. Malayalam is preserved as UTF-8; your editor must have an appropriate Malayalam font.
+Open `my-first-pack/production-brief.md` and `storyboard.md`. Use `shots.csv` as the production sheet, `prompts.json` as starting points for a provider of your choice, and `captions.srt` or `captions.vtt` for your editor. Captions are explicitly timed, not speech recognition. Malayalam is preserved as UTF-8. The Studio bundles Noto Sans Malayalam; a separate video editor still needs a Malayalam-capable font.
 
 ## Commands
 

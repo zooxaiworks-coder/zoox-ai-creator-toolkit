@@ -14,6 +14,7 @@ fs.mkdirSync(output,{recursive:true});
     page.on("request",request=>{if(/^https?:/i.test(request.url()))network.push(request.url());});
     await page.goto(pathToFileURL(path.join(root,"studio.html")).href);
     await page.locator("#shot-id").waitFor();
+    assert.equal(await page.evaluate(async()=>{const f=await document.fonts.load('16px "Studio Malayalam"', "മലയാളം");return f.length>0&&f.every(x=>x.status==="loaded");}),true);
     assert.match(await page.locator("#state").textContent(),/3 shots · 2 captions/);
     await page.screenshot({path:path.join(output,"creator-studio-desktop.png"),fullPage:true});
     async function download(p,selector,file) {
