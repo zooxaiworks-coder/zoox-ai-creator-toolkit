@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Visual Creator Studio | ZOOX</title>
+<style>:root{--bg:#0e1319;--panel:#171e27;--deep:#111820;--line:#2a3541;--muted:#98a7b6;--text:#edf3f7;--accent:#adf042;--cyan:#7fe5ef;--warning:#ffb0a6;font-family:ui-sans-serif,system-ui,"Noto Sans Malayalam",sans-serif;color:var(--text);background:var(--bg);color-scheme:dark}
+*{box-sizing:border-box}body{margin:0}button,input,textarea{font:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}button{cursor:pointer;background:#222e39;color:var(--text);border:1px solid #354552;border-radius:9px;padding:.65rem .8rem;font-weight:650;white-space:nowrap;font-size:.84rem}button:hover{background:#303e4a}button:disabled{opacity:.46;cursor:not-allowed}.primary,.on{background:var(--accent);color:#10160b;border-color:var(--accent)}.primary:hover,.on:hover{background:#c4fa72}.danger{color:#ffd0c9}.skip{position:absolute;top:-10rem;background:#101820;padding:.5rem;color:var(--cyan)}.skip:focus{top:.2rem;z-index:5}
+.top{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.65rem max(20px,calc((100vw - 1140px)/2));background:#10161e;border-bottom:1px solid var(--line)}.brand{display:flex;gap:.55rem;align-items:center}.mark{background:var(--accent);color:#121813;width:39px;height:39px;border-radius:11px;display:grid;place-items:center;font-size:1.5rem;font-weight:900}.brand strong{display:block;letter-spacing:.12em}.brand small{display:block;white-space:nowrap;color:var(--muted);font-size:.52rem;font-weight:800;letter-spacing:.12em}.offline{display:flex;align-items:center;gap:.45rem;font-size:.68rem;letter-spacing:.1em;color:#c3d2dd;white-space:nowrap}.offline i,.eyebrow span{width:7px;height:7px;background:var(--accent);border-radius:99px;display:inline-block}.offline b{background:#222e39;border-radius:5px;padding:.17rem .36rem;letter-spacing:.01em}.actions{display:flex;gap:.45rem}
+main{max-width:1180px;margin:auto;padding:2rem 20px 0}.hero{display:flex;gap:1rem;justify-content:space-between;align-items:flex-end;padding:0 0 1.65rem}.eyebrow,.label,.track-label,.project-pill>span{font-size:.66rem;font-weight:820;letter-spacing:.14em;color:var(--muted)}.eyebrow{color:var(--accent);display:flex;gap:.5rem;align-items:center}h1{font-size:clamp(2rem,4.8vw,3.7rem);line-height:1.05;letter-spacing:-.07em;margin:.52rem 0}h2{margin:.25rem 0 .25rem;font-size:1.25rem;letter-spacing:-.025em}.hero p,.preview p{margin:.45rem 0 0;color:#b3c0cb}.project-pill{min-width:180px;max-width:300px;border:1px solid var(--line);padding:.7rem 1rem;border-radius:11px;background:#161e26}.project-pill strong{display:block;overflow-wrap:anywhere;margin:.22rem 0 0;font-weight:650}
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .65rem}.tabs button{background:transparent;border-color:var(--line)}.tabs button[aria-pressed=true]{background:#283627;border-color:#5c802d;color:#d1f98a}.tabs button span{color:var(--muted);font-family:ui-monospace,monospace;font-size:.7rem;margin-right:.35rem}
+.timeline,.preview,#editor{border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:1rem;min-width:0}.section-head{display:flex;gap:.75rem;align-items:center;justify-content:space-between;margin-bottom:.8rem}.transport{display:flex;align-items:center;gap:.35rem}.transport button{padding:.35rem .58rem}.transport output,.scrub output{font:700 .74rem ui-monospace,monospace;color:var(--accent);margin-left:.15rem}.tracks{position:relative;height:36px;background:var(--deep);border:1px solid var(--line);border-radius:7px;overflow:hidden;margin:.3rem 0 .53rem}.tracks.cues{height:25px}.segment{position:absolute;top:0;height:100%;display:block;overflow:hidden;text-overflow:ellipsis;text-align:left;padding:0 .38rem;border:1px solid #222f36;border-radius:3px;min-width:0;background:#294657;color:#f0f9fa;font-size:.73rem}.segment:nth-child(even){background:#314d47}.segment.selected{background:#b2eb60;color:#192016}.cues .segment,.cues .segment:nth-child(even){background:#56466e;color:#f6ebff}.cues .segment.selected{background:#bd97f1;color:#221935}.scrub{display:flex;gap:.55rem;align-items:center;color:var(--muted);font-size:.75rem}.scrub input{accent-color:var(--accent);flex:1;min-width:0;padding:0;background:transparent;border:0}
+#state{margin:.65rem 0;font-size:.8rem;color:var(--muted);min-height:1.3em}.error{color:var(--warning)!important}.workbench{display:grid;grid-template-columns:minmax(0,2.7fr) minmax(215px,1fr);gap:.75rem}.group{display:flex;gap:.35rem;flex-wrap:wrap}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:.4rem;margin:.7rem 0}.card{min-height:88px;border:1px solid var(--line);border-radius:9px;background:#182530;text-align:left;white-space:normal;min-width:0}.card[aria-pressed=true]{background:#24382f;border-color:#7bb535}.card small{display:block;margin:0 0 .26rem;color:#c9ed9a;font:700 .68rem ui-monospace,monospace}.card .line{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.77rem;overflow-wrap:anywhere}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.6rem 0}.form label{display:flex;min-width:0;flex-direction:column;gap:.25rem;color:#c3d0da;font-size:.75rem;font-weight:650}.form label.full{grid-column:1/-1}input,textarea{border:1px solid #3b4853;border-radius:7px;background:#0f1821;color:var(--text);padding:.5rem;min-width:0;width:100%}textarea{resize:vertical;min-height:4rem;font-size:.86rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#d1dce5;font-size:.81rem;background:#101820;border-radius:7px;padding:.7rem}.fine{color:var(--muted);font-size:.78rem;line-height:1.45}.hint{border-left:2px solid var(--accent);padding:.3rem .5rem;background:var(--deep)}
+.preview{align-self:start}.screen{height:267px;position:relative;display:grid;place-items:center;border:1px solid #3e575b;border-radius:10px;margin:.8rem 0 0;overflow:hidden;background:radial-gradient(ellipse at 25% 20%,#234a4a,transparent 55%),linear-gradient(160deg,#293846,#111822)}.frame-name{position:absolute;top:.8rem;left:.7rem;right:.6rem;font-size:.69rem;color:var(--cyan);overflow-wrap:anywhere;z-index:1}.frame-grid{position:absolute;inset:25% 9% 21%;border:1px solid #668186;border-radius:4px;background:linear-gradient(90deg,transparent 33%,#6e969944 34%,transparent 35%,transparent 66%,#6e969944 67%,transparent 68%),linear-gradient(transparent 33%,#6e969944 34%,transparent 35%,transparent 66%,#6e969944 67%,transparent 68%)}#frame-caption{position:absolute;bottom:.6rem;inset-inline:.55rem;text-align:center;background:#000c;border-radius:.3rem;font-size:.93rem;line-height:1.5;max-height:50%;overflow:auto;overflow-wrap:anywhere}#frame-caption:not(:empty){padding:.35rem}.preview p{font-size:.77rem;line-height:1.45}
+footer{padding:1rem 0;font-size:.72rem;color:var(--muted);display:flex;gap:.25rem;flex-wrap:wrap}footer strong{color:var(--accent)}footer span{margin-left:auto}
+@media(max-width:690px){.top{flex-wrap:wrap;justify-content:space-between;padding:.55rem .68rem;gap:.5rem}.top .offline{order:3}.top .actions{gap:.25rem}.top button{padding:.55rem .55rem;font-size:.73rem}.brand strong{font-size:.81rem}.mark{width:31px;height:31px;border-radius:8px;font-size:1.18rem}.brand small{font-size:.44rem}main{padding:1.05rem .65rem 0}.hero{display:block;padding-bottom:.92rem}.hero p{font-size:.8rem}.project-pill{display:none}.tabs{gap:.23rem}.tabs button{padding:.46rem .48rem;font-size:.71rem}.tabs button span{display:none}.workbench{display:block}.preview{margin-top:.65rem}.screen{height:190px}.timeline,.preview,#editor{padding:.65rem}.cards{grid-template-columns:repeat(auto-fill,minmax(135px,1fr))}.section-head{gap:.25rem}.group button{white-space:normal}.fine{font-size:.73rem}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to editor</a>
+<header class="top">
+  <div class="brand"><span aria-hidden="true" class="mark">Z</span><div><strong>ZOOX</strong><small>CREATOR TOOLKIT</small></div></div>
+  <span class="offline"><i></i> OFFLINE STUDIO <b>v0.2</b></span>
+  <div class="actions"><button id="open-project">Import JSON</button><button id="export" class="primary">↓ Production ZIP</button><input id="project-file" type="file" accept=".json,application/json" hidden></div>
+</header>
+<main id="main" tabindex="-1">
+  <div class="hero"><div>
+    <div class="eyebrow"><span></span> THE PRODUCTION WORKSPACE</div>
+    <h1>Visual Creator Studio</h1>
+    <p>Plan the shot. Time the story. Pack the production.</p>
+  </div><div class="project-pill"><span>WORKING PROJECT</span><strong id="project-name"></strong></div></div>
+  <div class="tabs" role="navigation" aria-label="Workspace">
+    <button data-tab="board" aria-pressed="true"><span>01</span> Storyboard</button>
+    <button data-tab="captions" aria-pressed="false"><span>02</span> Captions</button>
+    <button data-tab="templates" aria-pressed="false"><span>03</span> Prompts</button>
+    <button data-tab="project" aria-pressed="false"><span>04</span> Project</button>
+  </div>
+  <section class="timeline" aria-labelledby="time-heading">
+    <div class="section-head"><div><div class="label">SEQUENCE CONTROL</div><h2 id="time-heading">Timeline</h2></div>
+    <div class="transport"><button id="play" aria-label="Play timeline">▶</button><button id="reset-time" aria-label="Reset playhead">↺</button><output id="clock"></output></div></div>
+    <div class="track-label">SHOTS</div><div id="tracks" class="tracks" aria-label="Shots on timeline"></div>
+    <div class="track-label">CAPTIONS</div><div id="cue-track" class="tracks cues" aria-label="Captions on timeline"></div>
+    <label class="scrub"><span>Playhead</span><input id="seek" type="range" min="0" value="0" step="1"><output id="duration"></output></label>
+  </section>
+  <p id="state" role="status" aria-live="polite"></p>
+  <div class="workbench">
+    <section id="editor" aria-label="Editor"></section>
+    <aside class="preview" aria-labelledby="preview-title">
+      <div class="label">LIVE TEXT PREVIEW</div><h2 id="preview-title">In frame</h2>
+      <div class="screen"><div class="frame-name" id="frame-name"></div><div class="frame-grid"></div><div id="frame-caption" lang="ml"></div></div>
+      <p>Storyboard and captions only. No media is generated or uploaded.</p>
+    </aside>
+  </div>
+  <footer><strong>ZOOX</strong> · Visual Creator Studio <span>Local files · No account · MIT</span></footer>
+</main>
+<script>const STARTER = {"schema_version": 1, "title": "അവസാന വിളക്ക്", "brief": "മഴയുള്ള രാത്രിയിൽ പഴയ വരാന്തയിലെ ഒരു വിളക്ക് തനിയെ തെളിയുന്നു.", "platform": "Vertical 9:16 reel", "language": "Malayalam", "tone": "Quiet uncanny mystery", "audience": "Beginner creators", "duration_ms": 30000, "constraints": ["Use original assets only.", "Keep important text clear of platform overlays."], "shots": [{"id": "hook", "start_ms": 0, "end_ms": 5000, "visual": "ജനലിൽ മഴത്തുള്ളികൾ. വരാന്തയിൽ ഒരു പഴയ വിളക്ക് തനിയെ തെളിയുന്നു.", "camera": "തുള്ളികളുടെ ക്ലോസ്-അപ്പ്; പിന്നെ വിളക്കിലേക്ക് ഫോക്കസ്.", "audio": "മഴയുടെ ശബ്ദം.", "transition": "വിളക്കിന്റെ വെളിച്ചത്തിലേക്ക് കട്ട്."}, {"id": "discovery", "start_ms": 5000, "end_ms": 18800, "visual": "വിളക്കിന്റെ കീഴിൽ ഒരു കത്ത്. കത്ത് നനഞ്ഞിട്ടില്ല.", "camera": "കത്തിലേക്ക് പതുക്കെ ക്യാമറ അടുപ്പിക്കുക.", "audio": "മഴ പതുക്കെ നിശ്ശബ്ദമാകുന്നു.", "transition": "കൈ കത്ത് തുറക്കുമ്പോൾ കട്ട്."}, {"id": "reveal", "start_ms": 18800, "end_ms": 30000, "visual": "കത്തിൽ എഴുതിയിരിക്കുന്നത് നാളത്തെ തീയതി. വിളക്ക് അണയുന്നു.", "camera": "തീയതി കാണിച്ച ശേഷം അതേ ഫ്രെയിം നിലനിർത്തുക.", "audio": "ഒരു ചെറിയ ശ്വാസം; പിന്നെ നിശ്ശബ്ദത.", "transition": "കറുപ്പിലേക്ക് കട്ട്."}], "captions": [{"start_ms": 2000, "end_ms": 4800, "text": "ആ വിളക്ക് ആരാണ് തെളിയിച്ചത്?"}, {"start_ms": 20100, "end_ms": 24200, "text": "അതിൽ നാളത്തെ തീയതിയായിരുന്നു."}], "assets": [{"path": "assets/lantern-board.txt", "role": "Original continuity reference"}]};
+const DEFAULT_TEMPLATE = {"schema_version": 1, "id": "visual-shot-v1", "variables": {"title": "Project title, consistent across shots.", "language": "Language required for text if any.", "tone": "Intended emotional register.", "platform": "Intended output platform or format.", "visual": "Authored visual action and continuity details.", "camera": "Framing and camera movement from the shot list.", "transition": "How the current shot ends.", "constraints": "Creator-supplied limits and requirements."}, "image": "Create the opening still for {title}. Depict: {visual}. Frame it for {platform}. Mood: {tone}. Camera: {camera}. Language if any: {language}. Constraints: {constraints}.", "motion": "Animate one shot in {title}: {visual}. Camera: {camera}. End on this transition: {transition}. Keep wardrobe, lighting and character identity consistent. Constraints: {constraints}.", "negative": "Avoid unrequested text or logos, inconsistent wardrobe, abrupt reframing, and unauthorized likenesses. Preserve the chosen palette and continuity."};
+const STARTER_ASSET = "Original synthetic continuity note: a brass lamp, rain, and one dry letter.\n";</script>
+<script>/* Browser implementation of schema v1. tests/test_studio.py compares it against
+   the Python CLI, including byte-level production exports. */
+const Engine = (() => {
+  const version = 1, limit = 2_000_000, enc = new TextEncoder();
+  const fields = ["title","brief","platform","language","tone","audience","duration_ms","constraints"];
+  const shot = ["id","start_ms","end_ms","visual","camera","audio","transition"];
+  const variables = ["title","language","tone","platform","visual","camera","transition","constraints"];
+  const token = /\{([a-z_][a-z0-9_]*)\}/g;
+  const control = /[\x00-\x1f\x7f]/;
+  const pyspace = /[\u0009-\u000d\u001c-\u0020\u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]/;
+  const len = x => [...x].length;
+  function trim(x) {
+    let a = 0, b = x.length;
+    while (a < b && pyspace.test(x[a])) a++;
+    while (b > a && pyspace.test(x[b-1])) b--;
+    return x.slice(a,b);
+  }
+  const trimLeft = x => {let i=0;while(i<x.length && pyspace.test(x[i])) i++;return x.slice(i);};
+  function fail(msg) { throw new Error(msg); }
+  function data(text) {
+    // JSON.parse alone silently accepts duplicate keys and loses 1 vs 1.0.
+    if (enc.encode(text).length > limit) fail("Input exceeds 2,000,000 bytes");
+    let i=0;
+    if (text.charCodeAt(0)===0xfeff) i++;
+    const skip=()=>{while(/[ \r\n\t]/.test(text[i]||"")) i++;};
+    function val(depth=0) {
+      if (depth>200) fail("JSON is too deeply nested");
+      skip();
+      const ch=text[i];
+      if (ch==='"') {
+        const st=i++;
+        while (i<text.length) {
+          if (text[i]==="\\") {i+=2;continue;}
+          if (text[i++]==='"') return JSON.parse(text.slice(st,i));
+        }
+        fail("Unclosed JSON string");
+      }
+      if (ch==="{" || ch==="[") {
+        const obj=ch==="{", close=obj?"}":"]", result=obj?Object.create(null):[];
+        i++;skip();
+        if(text[i]===close){i++;return result;}
+        while(i<text.length){
+          if(obj){
+            if(text[i]!=='"') fail("Expected JSON object key");
+            const k=val(depth+1);
+            if(Object.hasOwn(result,k)) fail("Duplicate JSON key: "+k);
+            skip(); if(text[i++]!==":") fail("Expected colon");
+            result[k]=val(depth+1);
+          } else result.push(val(depth+1));
+          skip();
+          if(text[i]===close){i++;return result;}
+          if(text[i++]!==",") fail("Expected comma");
+          skip();
+        }
+        fail("Incomplete JSON");
+      }
+      const m=/^(?:true|false|null|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)/.exec(text.slice(i));
+      if(!m) fail("Invalid JSON at character "+(i+1));
+      i+=m[0].length;
+      return /[.eE]/.test(m[0]) && /^[-0-9]/.test(m[0]) ? Object.freeze({notAnInteger:true}) : JSON.parse(m[0]);
+    }
+    const item=val();
+    skip();if(i!==text.length) fail("Unexpected text after JSON");
+    return item;
+  }
+  function keys(o, where, required, optional=[]) {
+    if(!o || typeof o!=="object" || Array.isArray(o)) fail(where+": expected an object");
+    const missing=required.filter(k=>!Object.hasOwn(o,k)), unknown=Object.keys(o).filter(k=>![...required,...optional].includes(k));
+    if(missing.length || unknown.length) fail(where+": missing "+(missing.sort().join(", ")||"none")+"; unknown "+(unknown.sort().join(", ")||"none"));
+  }
+  function string(x,k) {
+    if(typeof x!=="string" || !trim(x) || len(x)>1800 || control.test(x)) fail(k+": expected non-empty, single-line text (maximum 1800 characters)");
+    if([...x.matchAll(token)].length) fail(k+": fill in unresolved template variables");
+    if([...x].some(c=>c.length===1&&/[\ud800-\udfff]/.test(c))) fail(k+": invalid Unicode");
+    return trim(x);
+  }
+  function integer(x,k,min,max) {
+    if(!Number.isSafeInteger(x) || x<min || x>max) fail(k+": expected integer milliseconds in ["+min+", "+max+"]");
+    return x;
+  }
+  function list(x,k,max,nonempty=false) {if(!Array.isArray(x)||x.length>max||(nonempty&&!x.length)) fail(k+": expected an ordered array with at most "+max+" entries"); return x;}
+  function normalVersion(o) {if(o.schema_version!==version) fail("schema_version must be 1");}
+  function timeline(rows,duration,captions) {
+    let prev=0;const seen=new Set(), kind=captions?"captions":"shots", required=captions?["start_ms","end_ms","text"]:shot;
+    const result=list(rows,kind,1000,!captions).map((o,i)=>{
+      const p=kind+"["+i+"]"; keys(o,p,required);
+      const start=integer(o.start_ms,p+".start_ms",0,duration), end=integer(o.end_ms,p+".end_ms",0,duration);
+      if(start<prev || end<=start) fail(p+": overlapping, unsorted, or empty interval");
+      if(!captions && start!==prev) fail(p+": shot timeline has a gap; expected start_ms="+prev);
+      const row=Object.fromEntries(required.map(k=>[k,k.endsWith("_ms") ? o[k] : string(o[k],p+"."+k)]));
+      if(captions&&row.text.includes("-->")) fail(p+": caption text contains a time-arrow delimiter");
+      if(!captions){let id=row.id.toLowerCase();if(!/^[a-z0-9][a-z0-9_-]{0,47}$/i.test(row.id)||seen.has(id))fail(p+": invalid or duplicate shot ID");seen.add(id);}
+      prev=end;return row;
+    });
+    if(!captions&&prev!==duration)fail("shots: end_ms must match duration_ms ("+duration+")");
+    return result;
+  }
+  function path(value) {
+    value=string(value,"asset path");
+    if(value.split("/").some(p=>!(/^[a-z0-9][a-z0-9_. -]{0,119}$/i.test(p)) || /[. ]$/.test(p) || /^(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])$/i.test(p.split(".")[0].replace(/ +$/,""))))
+      fail("Unsafe asset path "+JSON.stringify(value)+"; use portable relative paths such as assets/board.txt");
+    return value;
+  }
+  function project(o) {
+    keys(o,"project",["schema_version",...fields,"shots"],["captions","assets"]);normalVersion(o);
+    const head={schema_version:version};
+    for(const k of fields.slice(0,-2))head[k]=string(o[k],k);
+    const d=head.duration_ms=integer(o.duration_ms,"duration_ms",1000,3600000);
+    head.constraints=list(o.constraints,"constraints",30).map((s,i)=>string(s,"constraints["+i+"]"));
+    head.shots=timeline(o.shots,d,false);
+    head.captions=timeline(Object.hasOwn(o,"captions")?o.captions:[],d,true);
+    const seen=new Set();
+    head.assets=list(Object.hasOwn(o,"assets")?o.assets:[],"assets",100).map((e,i)=>{
+      keys(e,"assets["+i+"]",["path","role"]);const name=path(e.path),fold=name.toLowerCase();
+      if(seen.has(fold))fail("Duplicate asset: "+name);seen.add(fold);
+      return {path:name,role:string(e.role,"asset role")};
+    });
+    return head;
+  }
+  function prompts(info,t) {
+    keys(t,"template",["schema_version","id","variables","image","motion","negative"]);normalVersion(t);
+    keys(t.variables,"template.variables",variables);for(const k of variables)string(t.variables[k],"template.variables."+k);
+    const name=string(t.id,"template.id");
+    return {schema_version:1,template_id:name,shots:info.shots.map(s=>{
+      const values={...info,...s,constraints:info.constraints.join("; ")||"None specified"}, row={shot_id:s.id};
+      for(const k of ["image","motion","negative"]){
+        const v=t[k];
+        if(typeof v!=="string"||!trim(v)||len(v)>1800||control.test(v))fail("template."+k+": expected non-empty, single-line template text");
+        if([...v].some(c=>c.length===1&&/[\ud800-\udfff]/.test(c)))fail("template."+k+": invalid Unicode");
+        if([...v.matchAll(token)].some(m=>!variables.includes(m[1]))||/[{}]/.test(v.replace(token,"")))fail("template."+k+": unresolved or malformed variable");
+        row[k]=v.replace(token,(_,key)=>values[key]);
+      }
+      return row;
+    })};
+  }
+  function timestamp(ms, comma=false) {
+    const pad=(n,l=2)=>String(n).padStart(l,"0");
+    return pad(Math.floor(ms/3600000))+":"+pad(Math.floor(ms/60000)%60)+":"+pad(Math.floor(ms/1000)%60)+(comma?",":".")+pad(ms%1000,3);
+  }
+  const json = x => JSON.stringify(x,null,2)+"\n";
+  const md = x => x.replace(/[\\`*_{}\[\]<>|#!]/g,m=>"\\"+m);
+  const html=x=>x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const title=x=>x[0].toUpperCase()+x.slice(1);
+  const csv=x=>{x=String(x);if(/^[=+\-@]/.test(trimLeft(x)))x="'"+x;return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x;};
+  function subtitles(rows,srt) {
+    const out=srt?[]:["WEBVTT",""];
+    rows.forEach((r,i)=>{if(srt)out.push(String(i+1));out.push(timestamp(r.start_ms,srt)+" --> "+timestamp(r.end_ms,srt),html(r.text),"");});
+    return out.length?out.join("\n")+"\n":"";
+  }
+  function pack(info,manifest,generated) {
+    const b=["# "+md(info.title),"",md(info.brief),""];
+    for(const k of ["platform","language","tone","audience"])b.push("- **"+title(k)+":** "+md(info[k]));
+    b.push("- **Runtime:** "+timestamp(info.duration_ms),"","## Constraints","");
+    b.push(...(info.constraints.length?info.constraints.map(c=>"- "+md(c)):["- None specified."]));
+    const sb=["# Shot list: "+md(info.title),""];
+    for(const s of info.shots){sb.push("## "+s.id+" | "+timestamp(s.start_ms)+" to "+timestamp(s.end_ms),"");for(const k of shot.slice(3))sb.push("- **"+title(k)+":** "+md(s[k]));sb.push("");}
+    const list=["# Before production","","- [ ] Verify the hook and payoff.","- [ ] Verify character and prop continuity.","- [ ] Review the rights of any media you add.","- [ ] Review captions in the target editor.","- [ ] Check that the export stays inside the delivery runtime.","- [ ] Bring referenced assets separately; the manifest lists fingerprints, not media.",""];
+    return {"project.json":json(info),"production-brief.md":b.join("\n")+"\n","storyboard.md":sb.join("\n")+"\n",
+      "shots.csv":[shot.join(","),...info.shots.map(x=>shot.map(k=>csv(x[k])).join(","))].join("\n")+"\n",
+      "prompts.json":json(generated),"captions.srt":subtitles(info.captions,true),"captions.vtt":subtitles(info.captions,false),
+      "asset-manifest.json":json(manifest),"checklist.md":list.join("\n")};
+  }
+  function zip(files) {
+    const payload=[],directory=[];let offset=0, centralSize=0;
+    function crc32(bytes){let c=0xffffffff;for(const b of bytes){c^=b;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0);}return (c^0xffffffff)>>>0;}
+    for(const [key,val] of Object.entries(files)){
+      if(!/^[a-z0-9_-]+\.[a-z0-9]+$/i.test(key))fail("Unsafe production file name");
+      const name=enc.encode(key),bytes=enc.encode(val),c=crc32(bytes);
+      const local=new Uint8Array(30),d=new DataView(local.buffer);
+      d.setUint32(0,0x04034b50,true);d.setUint16(4,20,true);d.setUint16(6,0x800,true);d.setUint16(12,33,true);d.setUint32(14,c,true);d.setUint32(18,bytes.length,true);d.setUint32(22,bytes.length,true);d.setUint16(26,name.length,true);
+      const dir=new Uint8Array(46),v=new DataView(dir.buffer);
+      v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);v.setUint16(6,20,true);v.setUint16(8,0x800,true);v.setUint16(14,33,true);v.setUint32(16,c,true);
+      v.setUint32(20,bytes.length,true);v.setUint32(24,bytes.length,true);v.setUint16(28,name.length,true);v.setUint32(42,offset,true);
+      payload.push(local,name,bytes);directory.push(dir,name);offset+=local.length+name.length+bytes.length;centralSize+=dir.length+name.length;
+    }
+    const end=new Uint8Array(22),e=new DataView(end.buffer),count=directory.length/2;
+    e.setUint32(0,0x06054b50,true);e.setUint16(8,count,true);e.setUint16(10,count,true);e.setUint32(12,centralSize,true);e.setUint32(16,offset,true);
+    return new Blob([...payload,...directory,end],{type:"application/zip"});
+  }
+  return {data, project, prompts, pack, zip, timestamp, path, json, subtitles};
+})();
+if(typeof module!=="undefined")module.exports=Engine;
+</script>
+<script>"use strict";
+const $=s=>document.querySelector(s), editor=$("#editor");
+const clone=x=>JSON.parse(JSON.stringify(x));
+let project=clone(STARTER), template=clone(DEFAULT_TEMPLATE), assets=new Map([[STARTER.assets[0].path ,new Blob([STARTER_ASSET])]]);
+let tab="board", shot=0, cue=0, ms=0, playing=false, runId=0, changed=0;
+function el(tag, attrs={}, ...children){
+  const n=document.createElement(tag);
+  for(const [k,v] of Object.entries(attrs)){if(k==="className")n.className=v;else if(k.startsWith("on"))n.addEventListener(k.slice(2),v);else if(v!==false)n.setAttribute(k,v===true?"":v);}
+  n.append(...children);return n;
+}
+const note=(t,bad=false)=>{ $("#state").textContent=t;$("#state").classList.toggle("error",bad);};
+const action=(s,fn,disabled=false,cls="")=>el("button",{type:"button",onclick:fn,disabled,className:cls},s);
+const sec=x=>String(x/1000);
+const millis=s=>/^[0-9]+(?:\.[0-9]{1,3})?$/.test(s)?Math.round(Number(s)*1000):NaN;
+function formField(t,value,change,{wide=false,area=false,numeric=false,lang="",id=""}={}){
+  const control=el(area?"textarea":"input",{id,lang,type:numeric?"number":"text",step:numeric?".001":false,min:numeric?"0":false});
+  control.value=value;
+  control.addEventListener("input",()=>{change(control.value);update(false);});
+  return el("label",{className:wide?"full":""},t,control);
+}
+function download(name, contents, type="application/json"){
+  const obj=URL.createObjectURL(contents instanceof Blob?contents:new Blob([contents],{type}));
+  const a=el("a",{href:obj,download:name});document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(obj),1500);
+}
+async function read(file) {
+  if(file.size>2_000_000)throw new Error("Input exceeds 2,000,000 bytes");
+  return Engine.data(new TextDecoder("utf-8",{fatal:true}).decode(await file.arrayBuffer()));
+}
+function check(){const p=Engine.project(project);return [p,Engine.prompts(p,template)];}
+function update(edit=true) {
+  if(edit)renderEditor();
+  changed++;
+  $("#project-name").textContent=project.title;
+  try{check();note("Ready · "+project.shots.length+" shots · "+project.captions.length+" captions"+(project.assets.some(a=>!assets.has(a.path))?" · attach the referenced assets to export":""));}
+  catch(err){note(err.message,true);}
+  drawTimeline();paintPlayhead();
+}
+function tabTo(name){
+  tab=name;document.querySelectorAll("[data-tab]").forEach(n=>n.setAttribute("aria-pressed",n.dataset.tab===tab));
+  renderEditor();drawTimeline();
+}
+function select(s,index){
+  if(s==="shots"){shot=index;tabTo("board");}else{cue=index;tabTo("captions");}
+  seek(project[s][index].start_ms||0);
+}
+function drawTimeline(){
+  for(const [sel,kind] of [["#tracks","shots"],["#cue-track","captions"]]){
+    const row=$(sel);row.replaceChildren();
+    for(const [i,s] of project[kind].entries()){
+      const a=s.start_ms,b=s.end_ms, total=project.duration_ms;
+      if(!(total>0)||!(a>=0&&b>a&&b<=total))continue;
+      const title=kind==="shots"?s.id:s.text;
+      const n=action(title,()=>select(kind,i),false,"segment"+(kind==="shots"&&i===shot||kind==="captions"&&i===cue?" selected":""));
+      n.style.left=(100*a/total)+"%";n.style.width=(100*(b-a)/total)+"%";
+      n.setAttribute("aria-label",title+" from "+sec(a)+" to "+sec(b)+" seconds");row.append(n);
+    }
+  }
+}
+function paintPlayhead(){
+  const max=Math.max(1000,project.duration_ms||0);
+  $("#seek").max=max;$("#seek").value=Math.min(ms,max);
+  $("#clock").value=Engine.timestamp(ms);$("#duration").value=Engine.timestamp(max);
+  const current=project.shots.find(x=>ms>=x.start_ms&&ms<x.end_ms)||project.shots.at(-1);
+  $("#frame-name").textContent=current?"SHOT  /  "+current.id:"NO SHOT";
+  $("#frame-caption").lang=(project.language.toLowerCase().includes("malayalam")?"ml":"en");
+  $("#frame-caption").textContent=project.captions.find(x=>ms>=x.start_ms&&ms<x.end_ms)?.text||"";
+}
+function seek(v){ms=Math.max(0,Math.min(project.duration_ms||0,Number(v)||0));paintPlayhead();}
+function stop(){
+  playing=false;cancelAnimationFrame(runId);$("#play").textContent="▶";$("#play").setAttribute("aria-label","Play timeline");
+}
+function play(){
+  if(playing){stop();return;}
+  if(ms>=project.duration_ms)seek(0);
+  const start=performance.now()-ms;
+  playing=true;$("#play").textContent="❚❚";$("#play").setAttribute("aria-label","Pause timeline");
+  function frame(now){if(!playing)return;seek(Math.round(now-start));if(ms>=project.duration_ms)stop();else runId=requestAnimationFrame(frame);}
+  runId=requestAnimationFrame(frame);
+}
+function head(label,title,...buttons){return el("div",{className:"section-head"},el("div",{},el("div",{className:"label"},label),el("h2",{},title)),el("div",{className:"group"},...buttons));}
+function split(){
+  const current=project.shots[shot], at=ms>current.start_ms&&ms<current.end_ms?ms:Math.floor((current.start_ms+current.end_ms)/2);
+  if(!(at>current.start_ms&&at<current.end_ms)){note("This shot is too short to split.",true);return;}
+  let index=1,id;do{id="shot-"+index++;}while(project.shots.some(x=>x.id.toLowerCase()===id));
+  project.shots.splice(shot+1,0,{...current,id,start_ms:at});current.end_ms=at;shot++;update();
+}
+function removeShot(){
+  if(project.shots.length<2)return;
+  const [old]=project.shots.splice(shot,1);
+  if(shot>0){project.shots[shot-1].end_ms=old.end_ms;shot--;}
+  else project.shots[0].start_ms=old.start_ms;
+  update();
+}
+function adjustShot(field,value){
+  const row=project.shots[shot],n=millis(value);row[field]=n;
+  if(field==="start_ms"&&shot>0)project.shots[shot-1].end_ms=n;
+  if(field==="end_ms"&&shot+1<project.shots.length)project.shots[shot+1].start_ms=n;
+}
+function shotEditor(){
+  const row=project.shots[shot], cards=el("div",{className:"cards"});
+  for(const [i,s] of project.shots.entries())cards.append(el("button",{type:"button",className:"card","aria-pressed":i===shot,onclick:()=>select("shots",i)},el("small",{},s.id+"  ·  "+sec(s.start_ms)+"s"),el("span",{className:"line"},s.visual)));
+  const f=el("div",{className:"form"},formField("Shot ID",row.id,v=>row.id=v,{id:"shot-id"}),
+    formField("Start (seconds)",sec(row.start_ms),v=>adjustShot("start_ms",v),{numeric:true,id:"shot-start"}),
+    formField("End (seconds)",sec(row.end_ms),v=>adjustShot("end_ms",v),{numeric:true,id:"shot-end"}),
+    formField("Transition",row.transition,v=>row.transition=v,{id:"shot-transition"}),
+    ...["visual","camera","audio"].map(k=>formField(k[0].toUpperCase()+k.slice(1),row[k],v=>row[k]=v,{wide:true,area:true,id:"shot-"+k})));
+  editor.append(head("SHOT LIST","Storyboard",action("Split shot",split),action("Remove shot",removeShot,project.shots.length===1,"danger")),cards,f,
+    el("p",{className:"fine hint"},"Select a shot on the timeline or in the card list. Splitting uses the playhead if it is inside the current shot. Editing a shared boundary moves both adjacent shots."));
+}
+function addCue(){
+  const rows=project.captions, total=project.duration_ms;
+  let start=0,gap;
+  for(const c of [...rows,{start_ms:total,end_ms:total}]){if(c.start_ms-start>=200){gap=[start,Math.min(c.start_ms,start+2000)];break;}start=c.end_ms;}
+  if(!gap){note("There is no gap of at least 0.2 seconds to add a caption.",true);return;}
+  const next={start_ms:gap[0],end_ms:gap[1],text:project.language.toLowerCase().includes("malayalam")?"പുതിയ വരി":"New caption"};
+  rows.push(next);rows.sort((a,b)=>a.start_ms-b.start_ms);cue=rows.indexOf(next);update();seek(next.start_ms);
+}
+function captionEditor(){
+  editor.append(head("TIMED TEXT","Captions",action("Add caption",addCue),...["SRT","VTT"].map(fmt=>action("↓ "+fmt,()=>safe(()=>download("captions."+fmt.toLowerCase(),Engine.subtitles(check()[0].captions,fmt==="SRT"),"text/plain"))))));
+  if(!project.captions.length){editor.append(el("p",{className:"fine"},"No captions yet. Add a cue and type Malayalam or English."));return;}
+  const row=project.captions[cue]||project.captions[0];
+  const cards=el("div",{className:"cards"},...project.captions.map((c,i)=>el("button",{type:"button",className:"card","aria-pressed":i===cue,onclick:()=>select("captions",i)},el("small",{},sec(c.start_ms)+"s – "+sec(c.end_ms)+"s"),el("span",{className:"line"},c.text))));
+  editor.append(cards,el("div",{className:"form"},
+    formField("Start (seconds)",sec(row.start_ms),v=>row.start_ms=millis(v),{numeric:true,id:"caption-start"}),
+    formField("End (seconds)",sec(row.end_ms),v=>row.end_ms=millis(v),{numeric:true,id:"caption-end"}),
+    formField("Caption text",row.text,v=>row.text=v,{wide:true,area:true,lang:project.language.toLowerCase().includes("malayalam")?"ml":"en",id:"caption-text"})),
+    action("Remove caption",()=>{project.captions.splice(cue,1);cue=Math.max(0,cue-1);update();},false,"danger"),
+    el("p",{className:"fine"},"Captions use explicit timestamps. The live preview does not perform speech recognition."));
+}
+function promptEditor(){
+  const file=el("input",{type:"file",accept:".json,application/json",hidden:true});
+  file.addEventListener("change",()=>safe(async()=>{const f=file.files[0];if(!f)return;const t=await read(f);Engine.prompts(Engine.project(project),t);template=t;update();note("Imported and validated prompt template.");}));
+  const output=el("pre",{id:"prompt-preview"});
+  function preview(){
+    try{const [p,g]=check();const active=g.shots[shot]||g.shots[0];output.textContent=Object.entries(active).map(([k,v])=>k.toUpperCase()+"\n"+v).join("\n\n");}
+    catch(e){output.textContent=e.message;}
+  }preview();
+  editor.append(head("REUSABLE TEMPLATES","Prompt workspace",action("Import template",()=>file.click()),action("↓ Template",()=>safe(()=>{check();download("visual-template-v1.json",Engine.json(template));}))),file,
+    el("p",{className:"fine"},"Use {title}, {language}, {tone}, {platform}, {visual}, {camera}, {transition} and {constraints}. Output is provider-neutral text."),
+    el("div",{className:"form"},formField("Template ID",template.id,v=>{template.id=v;preview();},{id:"tpl-id"}),
+      ...["image","motion","negative"].map(k=>formField(k[0].toUpperCase()+k.slice(1),template[k],v=>{template[k]=v;preview();},{area:true,wide:true,id:"tpl-"+k}))),output);
+}
+function projectEditor(){
+  const input=el("input",{type:"file",multiple:true,id:"asset-files"});
+  input.addEventListener("change",()=>{
+    for(const f of input.files){const candidates=project.assets.filter(a=>a.path.split("/").at(-1)===f.name);if(candidates.length===1)assets.set(candidates[0].path,f);}
+    update();
+  });
+  const aList=el("div");
+  if(!project.assets.length)aList.append(el("p",{className:"fine"},"No media references. Add relative paths if you want an asset manifest."));
+  for(const [i,x] of project.assets.entries())aList.append(el("div",{className:"form"},
+    formField("Relative path",x.path,v=>x.path=v,{id:"asset-path-"+i}),formField("Role",x.role,v=>x.role=v,{id:"asset-role-"+i}),
+    action("Remove reference",()=>{project.assets.splice(i,1);update();}),el("p",{className:"fine"},assets.has(x.path)?"Attached for fingerprinting":"File not attached")));
+  editor.append(head("PROJECT SETTINGS","Project",
+    action("↓ Project JSON",()=>safe(()=>download("project.json",Engine.json(check()[0])))),
+    action("Load sample",()=>safe(()=>{if(!window.confirm("Replace the current working project with the original sample?"))return;setProject(clone(STARTER),true);}))),
+    el("div",{className:"form"},...[["Title","title"],["Brief","brief"],["Platform","platform"],["Language","language"],["Tone","tone"],["Audience","audience"]]
+      .map(([title,k])=>formField(title,project[k],v=>project[k]=v,{wide:k==="brief",area:k==="brief",id:"project-"+k})),
+      formField("Runtime (seconds)",sec(project.duration_ms),v=>project.duration_ms=millis(v),{numeric:true,id:"project-duration"}),
+      formField("Constraints (one per line)",project.constraints.join("\n"),v=>project.constraints=v.split("\n").filter(s=>s.trim()),{wide:true,area:true,id:"project-constraints"})),
+    el("h2",{},"Asset references"),el("p",{className:"fine"},"Attach only the named project files. Files are hashed locally, never included in the ZIP. If two references use the same filename, rename one."),
+    aList,action("Add reference",()=>{project.assets.push({path:"assets/reference-"+(project.assets.length+1)+".txt",role:"Reference"});update();}),
+    el("label",{className:"fine"}," Attach reference files ",input),
+    el("p",{className:"fine hint"},"Use Project JSON to save and reopen later. Closing the tab does not save changes automatically."));
+}
+function renderEditor(){editor.replaceChildren();({board:shotEditor,captions:captionEditor,templates:promptEditor,project:projectEditor})[tab]();}
+function setProject(p, sample=false){stop();project=p;shot=0;cue=0;assets=sample?new Map([[STARTER.assets[0].path,new Blob([STARTER_ASSET])]]):new Map();seek(0);tabTo("board");update();}
+function safe(f){try{Promise.resolve(f()).catch(e=>note(e.message,true));}catch(e){note(e.message,true);}}
+async function manifest(p){
+  const entries=[];
+  for(const a of p.assets){
+    const file=assets.get(a.path);if(!file)throw new Error("Missing asset: "+a.path+" · attach it in Project");
+    if(file.size>64*1024*1024)throw new Error("Asset exceeds the browser fingerprinting limit of 64 MiB: "+a.path);
+    if(!crypto.subtle)throw new Error("SHA-256 requires a secure local context. Open the downloaded HTML directly.");
+    const hash=new Uint8Array(await crypto.subtle.digest("SHA-256",await file.arrayBuffer()));
+    entries.push({...a,bytes:file.size,sha256:[...hash].map(b=>b.toString(16).padStart(2,"0")).join("")});
+  }
+  return {schema_version:1,files_copied:false,assets:entries};
+}
+$("#export").addEventListener("click",()=>safe(async()=>{
+  const request=changed,[p,g]=check(),m=await manifest(p);
+  if(request!==changed)throw new Error("Project changed during export; try again.");
+  download("zoox-production.zip",Engine.zip(Engine.pack(p,m,g)));
+  note("Downloaded the nine-file production ZIP.");
+}));
+$("#open-project").addEventListener("click",()=>$("#project-file").click());
+$("#project-file").addEventListener("change",()=>safe(async()=>{
+  const input=$("#project-file"), f=input.files[0];if(!f)return;input.value="";
+  const p=Engine.project(await read(f));setProject(p);note("Imported "+p.title+(p.assets.length?" · attach referenced files before exporting":""));
+}));
+$("#play").addEventListener("click",play);
+$("#reset-time").addEventListener("click",()=>{stop();seek(0);});
+$("#seek").addEventListener("input",e=>{stop();seek(e.target.value);});
+document.querySelectorAll("[data-tab]").forEach(n=>n.addEventListener("click",()=>tabTo(n.dataset.tab)));
+update();
+</script>
+</body></html>

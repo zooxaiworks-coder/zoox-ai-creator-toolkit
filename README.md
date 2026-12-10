@@ -2,6 +2,12 @@
 
 An offline, dependency-free production kit for creators. Take an authored brief to an editable timeline, shot list, prompts and subtitles without an account or API key. The kit **plans and validates**; it does not generate images, video, audio, translations or transcripts.
 
+## Visual Creator Studio (v0.2)
+
+Save [studio.html](studio.html) to your device and open the saved file in an up-to-date Chromium browser. It is a single, offline HTML file: no sign-in, browser extension, server, or install. Start with the bundled Malayalam story, then split shots, move timing boundaries, scrub or play the timeline, edit cues and templates, and download a production ZIP. Open Project to save a project JSON and to attach referenced assets for local fingerprinting.
+
+The Studio is a text/storyboard editor, not an NLE or a video generator. It imports and exports project and template JSON, SRT/VTT downloads and production ZIP export; it does **not** import ZIP archives, render footage, infer speech, or save edits automatically. Save a project JSON and any custom template before closing. See [Studio guide](docs/studio-v02.md).
+
 ## First export
 
 Clone the repository, open a terminal in it, and use Python 3.10 or newer. On Windows, replace `python` with `py -3` if needed.

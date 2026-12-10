@@ -1,0 +1,40 @@
+"""Generate the standalone offline page using the Python standard library."""
+import argparse
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "web"
+
+def js(value):
+    # Prevent a literal script end tag in editable source data.
+    return json.dumps(value, ensure_ascii=False).replace("<", "\\u003c")
+
+def build():
+    doc = (SRC / "shell.html").read_text(encoding="utf-8")
+    data = {
+        "STARTER": json.loads((ROOT / "examples/malayalam-story-30.json").read_text(encoding="utf-8")),
+        "DEFAULT_TEMPLATE": json.loads((ROOT / "templates/visual-v1.json").read_text(encoding="utf-8")),
+        "STARTER_ASSET": (ROOT / "examples/assets/lantern-board.txt").read_bytes().decode("utf-8"),
+    }
+    replacements = {"DATA": "\n".join("const " + k + " = " + js(v) + ";" for k, v in data.items())}
+    for name, path in {"STYLES": "style.css", "ENGINE": "engine.js", "APP": "app.js"}.items():
+        replacements[name] = (SRC / path).read_text(encoding="utf-8")
+    for name, value in replacements.items():
+        doc = doc.replace("/*__" + name + "__*/", value)
+    return doc
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--output", type=Path, default=ROOT / "studio.html")
+    args = parser.parse_args()
+    data = build().encode("utf-8")
+    if args.check:
+        if args.output.read_bytes() != data:
+            parser.error("studio.html is stale. Run python web/build.py")
+    else:
+        args.output.write_bytes(data)
+
+if __name__ == "__main__":
+    main()
