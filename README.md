@@ -4,6 +4,8 @@ An offline, dependency-free production kit for creators. Take an authored brief 
 
 ## Caption Lab (browser utility)
 
+[Open Caption Lab online](https://zoox-ai-creator-toolkit-zoox-coder.vercel.app/) or download the standalone HTML below.
+
 Open [`web/index.html`](web/index.html) in a browser after downloading the file or cloning the repository. Paste tab-separated start/end seconds and authored captions, validate timing, and export SRT or WebVTT. No login, API, external assets or network requests are required. Malayalam and other Unicode scripts are supported; manual timing only. The browser utility is independent of the Python CLI.
 
 ## First export
