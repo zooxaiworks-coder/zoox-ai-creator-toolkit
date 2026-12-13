@@ -2,6 +2,10 @@
 
 An offline, dependency-free production kit for creators. Take an authored brief to an editable timeline, shot list, prompts and subtitles without an account or API key. The kit **plans and validates**; it does not generate images, video, audio, translations or transcripts.
 
+## Caption Lab (browser utility)
+
+Open [`web/index.html`](web/index.html) in a browser after downloading the file or cloning the repository. Paste tab-separated start/end seconds and authored captions, validate timing, and export SRT or WebVTT. No login, API, external assets or network requests are required. Malayalam and other Unicode scripts are supported; manual timing only. The browser utility is independent of the Python CLI.
+
 ## First export
 
 Clone the repository, open a terminal in it, and use Python 3.10 or newer. On Windows, replace `python` with `py -3` if needed.
