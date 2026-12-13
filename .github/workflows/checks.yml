@@ -1,0 +1,19 @@
+name: Toolkit checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Browser utility syntax check
+        run: |
+          python3 -c "from pathlib import Path; s=Path('web/index.html').read_text(encoding='utf-8'); Path('/tmp/caption-lab.js').write_text(s.split('<script>',1)[1].split('</script>',1)[0],encoding='utf-8')"
+          node --check /tmp/caption-lab.js
