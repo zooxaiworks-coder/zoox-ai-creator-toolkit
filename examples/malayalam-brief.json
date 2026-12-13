@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "title": "അവസാന വിളക്ക്",
+  "brief": "മഴയുള്ള രാത്രിയിൽ പഴയ വരാന്തയിലെ ഒരു വിളക്ക് തനിയെ തെളിയുന്നു.",
+  "platform": "Vertical 9:16 reel",
+  "language": "Malayalam",
+  "tone": "Quiet uncanny mystery",
+  "audience": "Beginner creators",
+  "duration_ms": 30000,
+  "constraints": [
+    "Use original assets only.",
+    "Keep important text clear of platform overlays."
+  ]
+}

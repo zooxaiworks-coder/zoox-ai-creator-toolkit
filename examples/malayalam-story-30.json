@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "title": "അവസാന വിളക്ക്",
+  "brief": "മഴയുള്ള രാത്രിയിൽ പഴയ വരാന്തയിലെ ഒരു വിളക്ക് തനിയെ തെളിയുന്നു.",
+  "platform": "Vertical 9:16 reel",
+  "language": "Malayalam",
+  "tone": "Quiet uncanny mystery",
+  "audience": "Beginner creators",
+  "duration_ms": 30000,
+  "constraints": [
+    "Use original assets only.",
+    "Keep important text clear of platform overlays."
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "start_ms": 0,
+      "end_ms": 5000,
+      "visual": "ജനലിൽ മഴത്തുള്ളികൾ. വരാന്തയിൽ ഒരു പഴയ വിളക്ക് തനിയെ തെളിയുന്നു.",
+      "camera": "തുള്ളികളുടെ ക്ലോസ്-അപ്പ്; പിന്നെ വിളക്കിലേക്ക് ഫോക്കസ്.",
+      "audio": "മഴയുടെ ശബ്ദം.",
+      "transition": "വിളക്കിന്റെ വെളിച്ചത്തിലേക്ക് കട്ട്."
+    },
+    {
+      "id": "discovery",
+      "start_ms": 5000,
+      "end_ms": 18800,
+      "visual": "വിളക്കിന്റെ കീഴിൽ ഒരു കത്ത്. കത്ത് നനഞ്ഞിട്ടില്ല.",
+      "camera": "കത്തിലേക്ക് പതുക്കെ ക്യാമറ അടുപ്പിക്കുക.",
+      "audio": "മഴ പതുക്കെ നിശ്ശബ്ദമാകുന്നു.",
+      "transition": "കൈ കത്ത് തുറക്കുമ്പോൾ കട്ട്."
+    },
+    {
+      "id": "reveal",
+      "start_ms": 18800,
+      "end_ms": 30000,
+      "visual": "കത്തിൽ എഴുതിയിരിക്കുന്നത് നാളത്തെ തീയതി. വിളക്ക് അണയുന്നു.",
+      "camera": "തീയതി കാണിച്ച ശേഷം അതേ ഫ്രെയിം നിലനിർത്തുക.",
+      "audio": "ഒരു ചെറിയ ശ്വാസം; പിന്നെ നിശ്ശബ്ദത.",
+      "transition": "കറുപ്പിലേക്ക് കട്ട്."
+    }
+  ],
+  "captions": [
+    {
+      "start_ms": 2000,
+      "end_ms": 4800,
+      "text": "ആ വിളക്ക് ആരാണ് തെളിയിച്ചത്?"
+    },
+    {
+      "start_ms": 20100,
+      "end_ms": 24200,
+      "text": "അതിൽ നാളത്തെ തീയതിയായിരുന്നു."
+    }
+  ],
+  "assets": [
+    {
+      "path": "assets/lantern-board.txt",
+      "role": "Original continuity reference"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "variables",
+    "image",
+    "motion",
+    "negative"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1800
+    },
+    "variables": {
+      "type": "object",
+      "required": [
+        "title",
+        "language",
+        "tone",
+        "platform",
+        "visual",
+        "camera",
+        "transition",
+        "constraints"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1800
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1800
+        },
+        "tone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1800
+        },
+        "platform": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1800
+        },
+        "visual": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1800
+        },
+        "camera": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1800
+        },
+        "transition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1800
+        },
+        "constraints": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1800
+        }
+      },
+      "additionalProperties": false
+    },
+    "image": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1800
+    },
+    "motion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1800
+    },
+    "negative": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1800
+    }
+  },
+  "additionalProperties": false
+}

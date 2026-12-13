@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "title",
+    "brief",
+    "platform",
+    "language",
+    "tone",
+    "audience",
+    "duration_ms",
+    "constraints"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1800
+    },
+    "brief": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1800
+    },
+    "platform": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1800
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1800
+    },
+    "tone": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1800
+    },
+    "audience": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1800
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 3600000
+    },
+    "constraints": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1800
+      }
+    }
+  },
+  "additionalProperties": false
+}
