@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A free, offline-friendly caption timing and export tool for creators. No account or API key."><title>Caption Lab · ZOOX Creator Toolkit</title>
+<style>
+:root{color-scheme:light dark;font-family:system-ui,sans-serif;--accent:#4263eb}*{box-sizing:border-box}body{margin:0;background:Canvas;color:CanvasText}main{max-width:1080px;margin:auto;padding:clamp(16px,4vw,48px)}header{margin-bottom:28px}h1{font-size:clamp(2rem,6vw,3.8rem);letter-spacing:-.045em;margin:.2em 0}p{line-height:1.6}a{color:LinkText}.eyebrow{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel{border:1px solid GrayText;border-radius:16px;padding:20px;min-width:0}label{display:block;font-weight:650;margin-bottom:10px}textarea{width:100%;min-height:230px;resize:vertical;font:1rem/1.6 ui-monospace,monospace;padding:12px;border:1px solid GrayText;border-radius:8px;background:Canvas;color:CanvasText}button{font:inherit;padding:10px 15px;border:1px solid GrayText;border-radius:8px;cursor:pointer;background:Canvas;color:CanvasText}button.primary{background:#3655db;color:#fff;border-color:#3655db}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #8196ff;outline-offset:3px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.hint{font-size:.9rem}.stats{font-weight:650}pre{white-space:pre-wrap;overflow-wrap:anywhere;min-height:180px;margin:0;font: .9rem/1.6 ui-monospace,monospace}ul{padding-left:22px}footer{margin-top:28px;font-size:.9rem}@media(max-width:700px){.layout{grid-template-columns:1fr}.panel{padding:15px}}
+</style></head><body><main><header><div class="eyebrow">ZOOX Creator Toolkit / Free utility</div><h1>Caption Lab</h1><p>Turn authored caption timing into subtitles for your editor. Unicode text stays intact. Processing happens in your browser; no caption data is uploaded by this tool.</p></header>
+<div class="layout"><section class="panel"><h2>1. Enter captions</h2><label for="cues">Start seconds, end seconds, caption</label><p class="hint" id="help">Paste three tab-separated columns from a spreadsheet. Use seconds with up to three decimal places. One caption per row. Use plain text.</p><textarea id="cues" aria-describedby="help" spellcheck="false"></textarea><div class="actions"><button id="example" type="button">Load example</button><button id="clear" type="button">Clear</button></div></section>
+<section class="panel"><h2>2. Validate &amp; export</h2><p id="status" role="status" class="stats"></p><ul id="errors"></ul><div class="actions"><button id="srt" class="primary" type="button">Download SRT</button><button id="vtt" type="button">Download WebVTT</button></div><h3>SRT preview</h3><pre id="preview"></pre></section></div><footer><p>Manual timing only; this tool does not transcribe audio or translate text. Save this HTML file to use it offline. Verify timing in your editor before publication. <a href="https://github.com/zooxaiworks-coder/zoox-ai-creator-toolkit">Source and MIT license</a>.</p></footer></main>
+<script>
+"use strict";
+function parseCues(input) {
+  const lines=input.split(/\r?\n/);
+  const cues=[], errors=[];
+  let previous=0;
+  function ms(t) {
+    if (!/^\d{1,7}(?:\.\d{1,3})?$/.test(t)) return NaN;
+    const [s,f=""]=t.split(".");
+    return Number(s)*1000+Number(f.padEnd(3,"0"));
+  }
+  for(let i=0;i<lines.length;i++){
+    const line=lines[i].trim();if(!line)continue;
+    const parts=line.split("\t");if(parts.length!==3){errors.push(`Line ${i+1}: use three tab-separated columns.`);continue;}
+    const start=ms(parts[0].trim()),end=ms(parts[1].trim()),caption=parts[2].trim();
+    if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||end<=start||end>359999999){errors.push(`Line ${i+1}: invalid time range (maximum 99:59:59.999).`);continue;}
+    if(start<previous){errors.push(`Line ${i+1}: overlaps or is out of order.`);continue;}
+    if(!caption||/[<>&\u0000-\u001f\u007f]/u.test(caption)||caption.includes("-->")){errors.push(`Line ${i+1}: use plain, nonempty caption text without markup or control characters.`);continue;}
+    cues.push({start,end,caption});previous=end;
+  }
+  if(!cues.length&&!errors.length)errors.push("Add at least one caption.");
+  return {cues,errors};
+}
+function stamp(ms,sep) {
+  const h=Math.floor(ms/3600000),m=Math.floor(ms/60000)%60,s=Math.floor(ms/1000)%60,f=ms%1000;
+  return [h,m,s].map(n=>String(n).padStart(2,"0")).join(":")+sep+String(f).padStart(3,"0");
+}
+function renderCaptions(cues,format){
+  if(!["srt","vtt"].includes(format))throw Error("Unknown format");
+  const sep=format==="srt"?",":".";
+  return (format==="vtt"?"WEBVTT\n\n":"")+cues.map((c,i)=>(format==="srt"?`${i+1}\n`:"")+`${stamp(c.start,sep)} --> ${stamp(c.end,sep)}\n${c.caption}`).join("\n\n")+"\n";
+}
+const el=id=>document.getElementById(id);
+const sample="0\t2.5\tസ്വാഗതം\n2.5\t5\tCreate something today.";
+let current;
+function refresh(){
+ current=parseCues(el("cues").value);
+ const ok=!current.errors.length;
+ el("status").textContent=ok?current.cues.length+" valid captions":current.errors.length+" validation issue(s)";
+ el("errors").replaceChildren(...current.errors.map(e=>{const li=document.createElement("li");li.textContent=e;return li;}));
+ el("preview").textContent=ok?renderCaptions(current.cues,"srt"):"Fix the input to preview.";
+ el("srt").disabled=el("vtt").disabled=!ok;
+}
+function download(format){
+ if(current.errors.length)return;
+ const blob=new Blob([renderCaptions(current.cues,format)],{type:format==="vtt"?"text/vtt;charset=utf-8":"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");
+ a.href=url;a.download="captions."+format;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+el("cues").addEventListener("input",refresh);
+el("example").addEventListener("click",()=>{el("cues").value=sample;refresh();el("cues").focus();});
+el("clear").addEventListener("click",()=>{el("cues").value="";refresh();el("cues").focus();});
+el("srt").addEventListener("click",()=>download("srt"));
+el("vtt").addEventListener("click",()=>download("vtt"));
+el("cues").value=sample;refresh();
+</script></body></html>
