@@ -8,12 +8,20 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
       - name: Python unit tests
         run: python3 -m unittest discover -s tests -v
       - name: Browser utility syntax check
         run: |
           python3 -c "from pathlib import Path; s=Path('web/index.html').read_text(encoding='utf-8'); Path('/tmp/caption-lab.js').write_text(s.split('<script>',1)[1].split('</script>',1)[0],encoding='utf-8')"
           node --check /tmp/caption-lab.js
+
+      - name: Browser smoke test
+        run: |
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium
+          node tests/browser-smoke.mjs
